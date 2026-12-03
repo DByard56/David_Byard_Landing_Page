@@ -1,0 +1,1669 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alex Mercer | Principal Systems & Cloud Architect</title>
+    
+    <!-- Google Fonts: Inter & JetBrains Mono -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Tailwind Configuration -->
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        brand: {
+                            50: '#ecfdf5',
+                            100: '#d1fae5',
+                            400: '#34d399',
+                            500: '#10b981',
+                            600: '#059669',
+                        },
+                        cyber: {
+                            400: '#38bdf8',
+                            500: '#0ea5e9',
+                            600: '#0284c7',
+                        }
+                    },
+                    animation: {
+                        'pulse-slow': 'pulse 4s cubic-bezier(0.4, 0, 0.6, 1) infinite',
+                        'cursor-blink': 'blink 1s step-end infinite',
+                    },
+                    keyframes: {
+                        blink: {
+                            '0%, 100%': { opacity: '1' },
+                            '50%': { opacity: '0' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Scrollbar & Utility Styles -->
+    <style>
+        /* Subtle Engineering Grid Background */
+        .bg-grid-pattern {
+            background-size: 32px 32px;
+            background-image: 
+                linear-gradient(to right, rgba(148, 163, 184, 0.07) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(148, 163, 184, 0.07) 1px, transparent 1px);
+        }
+        .dark .bg-grid-pattern {
+            background-image: 
+                linear-gradient(to right, rgba(51, 65, 85, 0.28) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(51, 65, 85, 0.28) 1px, transparent 1px);
+        }
+        
+        /* Terminal Custom Scrollbar */
+        .terminal-scroll::-webkit-scrollbar {
+            width: 6px;
+        }
+        .terminal-scroll::-webkit-scrollbar-track {
+            background: transparent;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb {
+            background: rgba(100, 116, 139, 0.4);
+            border-radius: 9999px;
+        }
+        .terminal-scroll::-webkit-scrollbar-thumb:hover {
+            background: rgba(100, 116, 139, 0.7);
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans antialiased selection:bg-brand-500 selection:text-white transition-colors duration-300 relative overflow-x-hidden">
+
+    <!-- Ambient Background Glows -->
+    <div class="fixed inset-0 pointer-events-none z-0 overflow-hidden">
+        <div class="absolute -top-40 -right-40 w-96 h-96 bg-brand-500/10 dark:bg-brand-500/15 rounded-full blur-3xl"></div>
+        <div class="absolute top-1/3 -left-40 w-96 h-96 bg-cyber-500/10 dark:bg-cyber-500/15 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Sticky Navigation Header -->
+    <header id="navbar" class="fixed top-0 inset-x-0 z-40 backdrop-blur-md bg-white/80 dark:bg-slate-950/80 border-b border-slate-200/80 dark:border-slate-800/80 transition-colors duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+            <!-- Brand Logo -->
+            <a href="#hero" class="flex items-center gap-2.5 group focus:outline-none">
+                <div class="w-9 h-9 rounded-xl bg-slate-900 dark:bg-brand-500/15 border border-slate-700 dark:border-brand-500/40 flex items-center justify-center text-white dark:text-brand-400 font-mono font-bold text-sm shadow-sm group-hover:scale-105 transition-transform">
+                    &gt;_
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-bold tracking-tight text-sm sm:text-base leading-none">alex<span class="text-brand-600 dark:text-brand-400">.mercer</span></span>
+                    <span class="font-mono text-[10px] text-slate-500 dark:text-slate-400">SYS_ARCH // SEC_OPS</span>
+                </div>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="hidden md:flex items-center gap-1 lg:gap-2">
+                <a href="#hero" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Overview</a>
+                <a href="#skills" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Competencies</a>
+                <a href="#projects" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Projects</a>
+                <a href="#experience" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Timeline &amp; Certs</a>
+                <a href="#contact" class="nav-link px-3 py-2 rounded-lg text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-brand-600 dark:hover:text-brand-400 hover:bg-slate-100 dark:hover:bg-slate-900 transition-colors">Contact</a>
+            </nav>
+
+            <!-- Action Controls: Status Pill, Theme Toggle, Mobile Menu Button -->
+            <div class="flex items-center gap-2 sm:gap-3">
+                <div class="hidden sm:flex items-center gap-2 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-xs font-mono">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-ping absolute"></span>
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 relative"></span>
+                    <span>99.99% SLA Ready</span>
+                </div>
+
+                <!-- Dark/Light Theme Toggle Button -->
+                <button id="theme-toggle" type="button" aria-label="Toggle color theme" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition-colors focus:outline-none focus:ring-2 focus:ring-brand-500">
+                    <!-- Sun Icon (shown in dark mode) -->
+                    <svg id="theme-icon-sun" class="w-5 h-5 hidden dark:block text-amber-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path>
+                    </svg>
+                    <!-- Moon Icon (shown in light mode) -->
+                    <svg id="theme-icon-moon" class="w-5 h-5 block dark:hidden text-slate-700" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"></path>
+                    </svg>
+                </button>
+
+                <!-- Mobile Hamburger Button -->
+                <button id="mobile-menu-btn" type="button" aria-label="Open menu" class="md:hidden p-2.5 rounded-xl bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:bg-slate-200 dark:hover:bg-slate-800 transition-colors">
+                    <svg id="menu-icon-open" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"></path>
+                    </svg>
+                    <svg id="menu-icon-close" class="w-5 h-5 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Dropdown Navigation -->
+        <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-lg px-4 pt-3 pb-5 space-y-2">
+            <a href="#hero" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Overview</a>
+            <a href="#skills" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Competencies</a>
+            <a href="#projects" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Projects</a>
+            <a href="#experience" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-900">Timeline &amp; Certifications</a>
+            <a href="#contact" class="mobile-nav-link block px-3 py-2.5 rounded-xl text-base font-medium text-brand-600 dark:text-brand-400 bg-brand-50 dark:bg-brand-500/10">Get In Touch</a>
+        </div>
+    </header>
+
+    <!-- Main Content Container -->
+    <main class="relative z-10 bg-grid-pattern">
+
+        <!-- ==========================================
+             HERO SECTION WITH INTERACTIVE TERMINAL
+        =========================================== -->
+        <section id="hero" class="pt-28 pb-20 lg:pt-36 lg:pb-28 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+                
+                <!-- Left Column: Intro, Dynamic Typing Role & CTAs -->
+                <div class="lg:col-span-6 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-slate-200/70 dark:bg-slate-900/90 border border-slate-300 dark:border-slate-800 text-xs font-mono text-slate-700 dark:text-slate-300">
+                        <span class="text-brand-600 dark:text-brand-400 font-semibold">root@portfolio:~$</span>
+                        <span>uptime --pretty // 9+ Years Enterprise IT</span>
+                    </div>
+
+                    <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold tracking-tight leading-[1.12]">
+                        Architecting Resilient
+                        <span class="block text-transparent bg-clip-text bg-gradient-to-r from-brand-600 via-teal-500 to-cyber-500 dark:from-brand-400 dark:via-teal-300 dark:to-cyber-400 mt-1">
+                            Cloud &amp; Core Systems
+                        </span>
+                    </h1>
+
+                    <!-- Typing Effect Subtitle -->
+                    <div class="h-8 flex items-center font-mono text-sm sm:text-base text-slate-600 dark:text-slate-400">
+                        <span class="mr-2 text-brand-600 dark:text-brand-400 font-bold">&gt;</span>
+                        <span>Specializing in:&nbsp;</span>
+                        <span id="typewriter-text" class="text-slate-900 dark:text-white font-semibold"></span>
+                        <span class="inline-block w-2 h-5 ml-1 bg-brand-500 animate-cursor-blink"></span>
+                    </div>
+
+                    <p class="text-base sm:text-lg text-slate-600 dark:text-slate-400 max-w-xl leading-relaxed">
+                        I'm <strong class="text-slate-900 dark:text-white font-semibold">Alex Mercer</strong>, a Principal IT Infrastructure &amp; Cloud Systems Engineer bridging bare-metal reliability, zero-trust network security, and automated multi-cloud Kubernetes platforms.
+                    </p>
+
+                    <!-- Primary Action Buttons -->
+                    <div class="flex flex-wrap items-center gap-4 pt-2">
+                        <a href="#projects" class="px-6 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-lg shadow-brand-500/20 transition-all flex items-center gap-2">
+                            <span>Explore Architecture</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M14 5l7 7m0 0l-7 7m7-7H3"></path>
+                            </svg>
+                        </a>
+                        <a href="#contact" class="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 font-semibold text-sm border border-slate-300 dark:border-slate-700 transition-all flex items-center gap-2">
+                            <svg class="w-4 h-4 text-brand-600 dark:text-brand-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"></path>
+                            </svg>
+                            <span>Initiate Handshake</span>
+                        </a>
+                    </div>
+
+                    <!-- Quick Telemetry Metrics -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-slate-200 dark:border-slate-800/80 max-w-lg">
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold font-mono text-slate-900 dark:text-white">99.99%</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Prod Fleet Uptime</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold font-mono text-brand-600 dark:text-brand-400">420+</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">K8s &amp; Linux Nodes</div>
+                        </div>
+                        <div>
+                            <div class="text-2xl sm:text-3xl font-extrabold font-mono text-cyber-600 dark:text-cyber-400">-38%</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Cloud FinOps Spend</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Interactive ZSH Terminal Emulator -->
+                <div class="lg:col-span-6">
+                    <div class="rounded-2xl bg-slate-900 border border-slate-700/80 shadow-2xl overflow-hidden backdrop-blur-xl">
+                        <!-- Terminal Titlebar -->
+                        <div class="px-4 py-3 bg-slate-800/90 border-b border-slate-700/80 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <span class="w-3 h-3 rounded-full bg-rose-500/90 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-amber-400/90 inline-block"></span>
+                                <span class="w-3 h-3 rounded-full bg-emerald-500/90 inline-block"></span>
+                            </div>
+                            <div class="font-mono text-xs text-slate-400 select-none">
+                                guest@mercer-ops: ~ (zsh)
+                            </div>
+                            <button id="clear-terminal-btn" type="button" class="text-[11px] font-mono text-slate-400 hover:text-white px-2 py-0.5 rounded bg-slate-700/60 hover:bg-slate-700 transition-colors">
+                                clear
+                            </button>
+                        </div>
+
+                        <!-- Quick Command Shortcut Chips -->
+                        <div class="px-4 py-2 bg-slate-900/95 border-b border-slate-800 flex items-center gap-2 overflow-x-auto text-xs font-mono">
+                            <span class="text-slate-500 shrink-0">Try:</span>
+                            <button type="button" data-cmd="help" class="term-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-brand-400 border border-slate-700 transition-colors shrink-0">help</button>
+                            <button type="button" data-cmd="whoami" class="term-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-cyber-400 border border-slate-700 transition-colors shrink-0">whoami</button>
+                            <button type="button" data-cmd="skills" class="term-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-purple-400 border border-slate-700 transition-colors shrink-0">skills</button>
+                            <button type="button" data-cmd="status" class="term-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-amber-400 border border-slate-700 transition-colors shrink-0">status</button>
+                            <button type="button" data-cmd="projects" class="term-chip px-2.5 py-1 rounded-md bg-slate-800 hover:bg-slate-700 text-emerald-400 border border-slate-700 transition-colors shrink-0">projects</button>
+                        </div>
+
+                        <!-- Terminal Output Viewport -->
+                        <div id="terminal-body" class="p-4 sm:p-5 h-80 sm:h-96 overflow-y-auto font-mono text-xs sm:text-sm text-slate-200 space-y-2.5 terminal-scroll" onclick="document.getElementById('terminal-input').focus()">
+                            <div id="terminal-output" class="space-y-2.5">
+                                <!-- Populated via JS boot sequence -->
+                            </div>
+
+                            <!-- Active Command Prompt Line -->
+                            <form id="terminal-form" class="flex items-center gap-2 pt-1">
+                                <label for="terminal-input" class="text-brand-400 font-semibold shrink-0 select-none">guest@mercer:~$ </label>
+                                <input 
+                                    id="terminal-input" 
+                                    type="text" 
+                                    autocomplete="off" 
+                                    spellcheck="false"
+                                    placeholder="Type 'help' and press Enter..."
+                                    class="w-full bg-transparent text-slate-100 placeholder-slate-600 focus:outline-none font-mono text-xs sm:text-sm"
+                                />
+                            </form>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             ABOUT & TECHNICAL COMPETENCIES SECTION
+        =========================================== -->
+        <section id="skills" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200/80 dark:border-slate-800/80">
+            <!-- Section Header + Executive Bio -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 mb-14 items-end">
+                <div class="lg:col-span-7 space-y-3">
+                    <div class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">
+                        // 01. Architecture &amp; Stack
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                        Technical Competencies
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-base sm:text-lg leading-relaxed">
+                        Modern enterprise infrastructure demands full-spectrum visibility. I design self-healing infrastructure-as-code pipelines, hardened network perimeters, and high-throughput internal developer platforms.
+                    </p>
+                </div>
+                <div class="lg:col-span-5 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-5 rounded-2xl shadow-sm">
+                    <div class="flex items-start gap-3.5">
+                        <div class="p-2.5 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400 shrink-0">
+                            <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"></path>
+                            </svg>
+                        </div>
+                        <div>
+                            <h3 class="font-bold text-sm text-slate-900 dark:text-white">Core Engineering Philosophy</h3>
+                            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mt-1">
+                                Everything as Code, immutable deployments, least-privilege zero-trust access, and actionable OpenTelemetry observability before day-two operations.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4 Competency Pillars Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 lg:gap-8">
+                
+                <!-- Category 1: Cloud & DevOps -->
+                <div class="group rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-brand-500/60 dark:hover:border-brand-500/60 p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-brand-500/10 border border-brand-500/20 flex items-center justify-center text-brand-600 dark:text-brand-400">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 15a4 4 0 004 4h9a5 5 0 10-.1-9.999 5.002 5.002 0 10-9.78 2.096A4.001 4.001 0 003 15z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Cloud &amp; DevOps</h3>
+                                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">IaC, Orchestration &amp; GitOps</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-brand-500/10 text-brand-600 dark:text-brand-400 font-medium">Primary</span>
+                    </div>
+
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>AWS / Azure Multi-Cloud Architecture</span>
+                                <span class="font-mono text-brand-600 dark:text-brand-400">96%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-teal-400 rounded-full" style="width: 96%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>Kubernetes (EKS/AKS), Helm &amp; ArgoCD</span>
+                                <span class="font-mono text-brand-600 dark:text-brand-400">94%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-teal-400 rounded-full" style="width: 94%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>Terraform, OpenTofu &amp; Ansible Automation</span>
+                                <span class="font-mono text-brand-600 dark:text-brand-400">95%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-brand-500 to-teal-400 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">AWS</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Kubernetes</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Terraform</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">GitHub Actions</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Prometheus</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Docker</span>
+                    </div>
+                </div>
+
+                <!-- Category 2: Networking & Security -->
+                <div class="group rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-cyber-500/60 dark:hover:border-cyber-500/60 p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-cyber-500/10 border border-cyber-500/20 flex items-center justify-center text-cyber-600 dark:text-cyber-400">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Networking &amp; Security</h3>
+                                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Zero-Trust, Routing &amp; SecOps</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-cyber-500/10 text-cyber-600 dark:text-cyber-400 font-medium">Hardened</span>
+                    </div>
+
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>BGP/OSPF Routing, VLANs &amp; SD-WAN</span>
+                                <span class="font-mono text-cyber-600 dark:text-cyber-400">92%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-cyber-500 to-indigo-500 rounded-full" style="width: 92%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>Zero-Trust Mesh (WireGuard, Tailscale, mTLS)</span>
+                                <span class="font-mono text-cyber-600 dark:text-cyber-400">95%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-cyber-500 to-indigo-500 rounded-full" style="width: 95%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>SIEM, Threat Hunting &amp; IAM/OIDC Federation</span>
+                                <span class="font-mono text-cyber-600 dark:text-cyber-400">90%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-cyber-500 to-indigo-500 rounded-full" style="width: 90%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Palo Alto NGFW</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cilium eBPF</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">HashiCorp Vault</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">CrowdStrike</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Cloudflare WAF</span>
+                    </div>
+                </div>
+
+                <!-- Category 3: Full-Stack Development -->
+                <div class="group rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-purple-500/60 dark:hover:border-purple-500/60 p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 flex items-center justify-center text-purple-600 dark:text-purple-400">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Full-Stack Development</h3>
+                                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Internal Tooling, APIs &amp; Portals</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-purple-500/10 text-purple-600 dark:text-purple-400 font-medium">Engineering</span>
+                    </div>
+
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>Go (Golang) &amp; Python Backend Services</span>
+                                <span class="font-mono text-purple-600 dark:text-purple-400">93%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full" style="width: 93%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>TypeScript, React &amp; Next.js Dashboards</span>
+                                <span class="font-mono text-purple-600 dark:text-purple-400">88%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full" style="width: 88%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>PostgreSQL, Redis &amp; gRPC/REST APIs</span>
+                                <span class="font-mono text-purple-600 dark:text-purple-400">91%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-purple-500 to-pink-500 rounded-full" style="width: 91%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Golang</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Python / FastAPI</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">TypeScript</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">React</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">PostgreSQL</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">GraphQL</span>
+                    </div>
+                </div>
+
+                <!-- Category 4: Systems Architecture -->
+                <div class="group rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 hover:border-amber-500/60 dark:hover:border-amber-500/60 p-6 sm:p-7 shadow-sm hover:shadow-xl transition-all duration-300">
+                    <div class="flex items-center justify-between mb-6">
+                        <div class="flex items-center gap-3.5">
+                            <div class="w-12 h-12 rounded-xl bg-amber-500/10 border border-amber-500/20 flex items-center justify-center text-amber-600 dark:text-amber-400">
+                                <svg class="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                    <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01"></path>
+                                </svg>
+                            </div>
+                            <div>
+                                <h3 class="text-lg font-bold text-slate-900 dark:text-white">Systems Architecture</h3>
+                                <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Linux Internals, Virtualization &amp; HA</p>
+                            </div>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full text-xs font-mono bg-amber-500/10 text-amber-600 dark:text-amber-400 font-medium">Bare-Metal</span>
+                    </div>
+
+                    <div class="space-y-4 mb-6">
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>RHEL / Debian Kernel Tuning &amp; eBPF</span>
+                                <span class="font-mono text-amber-600 dark:text-amber-400">96%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full" style="width: 96%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>VMware vSphere, Proxmox VE &amp; KVM</span>
+                                <span class="font-mono text-amber-600 dark:text-amber-400">93%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full" style="width: 93%"></div>
+                            </div>
+                        </div>
+                        <div>
+                            <div class="flex justify-between text-xs font-medium mb-1">
+                                <span>Distributed Storage (Ceph, ZFS) &amp; DR Failover</span>
+                                <span class="font-mono text-amber-600 dark:text-amber-400">91%</span>
+                            </div>
+                            <div class="w-full h-2 bg-slate-100 dark:bg-slate-800 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-amber-500 to-orange-500 rounded-full" style="width: 91%"></div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-wrap gap-2 pt-4 border-t border-slate-100 dark:border-slate-800/80">
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">RHEL 9 / Ubuntu</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">KVM / Proxmox</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Ceph / ZFS</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Active Directory</span>
+                        <span class="px-2.5 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">Kafka</span>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             FILTERABLE PROJECTS SHOWCASE SECTION
+        =========================================== -->
+        <section id="projects" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+                <div class="space-y-3">
+                    <div class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">
+                        // 02. Production Blueprints
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                        Featured Systems &amp; Projects
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 max-w-2xl text-base sm:text-lg">
+                        Filter through open-source tooling, automated cloud architectures, and enterprise security implementations. Inspect live telemetry previews or dive into the source repositories.
+                    </p>
+                </div>
+
+                <!-- Category Filter Buttons -->
+                <div id="project-filters" class="flex flex-wrap gap-2">
+                    <button type="button" data-filter="all" class="filter-btn active px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-semibold bg-brand-600 text-white shadow-sm transition-all">
+                        All (6)
+                    </button>
+                    <button type="button" data-filter="Cloud & DevOps" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                        Cloud &amp; DevOps
+                    </button>
+                    <button type="button" data-filter="Networking & Security" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                        Security
+                    </button>
+                    <button type="button" data-filter="Full-Stack" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                        Full-Stack
+                    </button>
+                    <button type="button" data-filter="Systems Architecture" class="filter-btn px-4 py-2 rounded-xl text-xs sm:text-sm font-mono font-medium bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-800 hover:border-brand-500 transition-all">
+                        Systems
+                    </button>
+                </div>
+            </div>
+
+            <!-- Dynamic Projects Grid -->
+            <div id="projects-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 lg:gap-8">
+                <!-- Rendered dynamically via JavaScript -->
+            </div>
+        </section>
+
+        <!-- ==========================================
+             EXPERIENCE & CERTIFICATIONS TIMELINE
+        =========================================== -->
+        <section id="experience" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="space-y-3 mb-14">
+                <div class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">
+                    // 03. Career Trajectory &amp; Credentials
+                </div>
+                <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                    Experience &amp; Certifications
+                </h2>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12">
+                
+                <!-- Left Column: Vertical Career Timeline (7 cols) -->
+                <div class="lg:col-span-7">
+                    <h3 class="text-lg font-bold mb-8 flex items-center gap-2.5 text-slate-900 dark:text-white">
+                        <svg class="w-5 h-5 text-brand-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 13.255A23.931 23.931 0 0112 15c-3.183 0-6.22-.62-9-1.745M16 6V4a2 2 0 00-2-2h-4a2 2 0 00-2 2v2m4 6h.01M5 20h14a2 2 0 002-2V8a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                        </svg>
+                        <span>Enterprise Engineering Roles</span>
+                    </h3>
+
+                    <div class="relative border-l-2 border-slate-200 dark:border-slate-800 ml-3 space-y-10">
+                        
+                        <!-- Role 1 -->
+                        <div class="relative pl-8">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-brand-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-brand-500/10 text-brand-600 dark:text-brand-400">2023 — Present</span>
+                                <span class="text-xs font-mono text-slate-500">Philadelphia, PA (Hybrid)</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Principal Cloud &amp; Systems Architect</h4>
+                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-3">Vanguardia FinTech Infrastructure</p>
+                            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-outside ml-4">
+                                <li>Spearheaded multi-region active-active AWS EKS migration for 140+ financial microservices, achieving 99.995% availability and sub-15ms regional failover.</li>
+                                <li>Engineered eBPF-powered zero-trust network policies with Cilium and HashiCorp Vault dynamic secrets, passing SOC2 Type II &amp; PCI-DSS 4.0 audits with zero findings.</li>
+                                <li>Reduced annual cloud compute expenditure by $410K (38%) via Karpenter spot-node autoscaling and automated FinOps rightsizing pipelines.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Role 2 -->
+                        <div class="relative pl-8">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-cyber-500 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-cyber-500/10 text-cyber-600 dark:text-cyber-400">2020 — 2023</span>
+                                <span class="text-xs font-mono text-slate-500">New York, NY (Remote)</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Senior DevOps &amp; Network Security Engineer</h4>
+                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-3">NexusCloud Health Systems</p>
+                            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-outside ml-4">
+                                <li>Designed HIPAA-compliant Terraform infrastructure modules across AWS and Azure, cutting environment provisioning time from 3 weeks to 18 minutes.</li>
+                                <li>Built an internal self-service developer portal in Go and React enabling 85+ engineers to scaffold CI/CD pipelines, databases, and observability dashboards.</li>
+                                <li>Architected global WireGuard mesh and Palo Alto NGFW transit gateways connecting 12 clinical data centers.</li>
+                            </ul>
+                        </div>
+
+                        <!-- Role 3 -->
+                        <div class="relative pl-8">
+                            <span class="absolute -left-[9px] top-1.5 w-4 h-4 rounded-full bg-slate-400 dark:bg-slate-600 ring-4 ring-slate-50 dark:ring-slate-950"></span>
+                            <div class="flex flex-wrap items-center justify-between gap-2 mb-1">
+                                <span class="font-mono text-xs font-semibold px-2.5 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300">2017 — 2020</span>
+                                <span class="text-xs font-mono text-slate-500">Philadelphia, PA</span>
+                            </div>
+                            <h4 class="text-lg font-bold text-slate-900 dark:text-white mt-1">Linux Systems &amp; Network Administrator</h4>
+                            <p class="text-sm font-medium text-slate-600 dark:text-slate-300 mb-3">Keystone Enterprise Solutions</p>
+                            <ul class="space-y-2 text-sm text-slate-600 dark:text-slate-400 list-disc list-outside ml-4">
+                                <li>Administered 300+ RHEL/Ubuntu servers, VMware vSphere clusters, and Ceph SAN storage arrays with automated Ansible configuration management.</li>
+                                <li>Overhauled BGP/OSPF core switching and Active Directory SSO federation for 2,400+ corporate endpoints.</li>
+                            </ul>
+                        </div>
+
+                    </div>
+                </div>
+
+                <!-- Right Column: Verified Industry Certifications (5 cols) -->
+                <div class="lg:col-span-5">
+                    <h3 class="text-lg font-bold mb-8 flex items-center gap-2.5 text-slate-900 dark:text-white">
+                        <svg class="w-5 h-5 text-cyber-500" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4M7.835 4.697a3.42 3.42 0 001.946-.806 3.42 3.42 0 014.438 0 3.42 3.42 0 001.946.806 3.42 3.42 0 013.138 3.138 3.42 3.42 0 00.806 1.946 3.42 3.42 0 010 4.438 3.42 3.42 0 00-.806 1.946 3.42 3.42 0 01-3.138 3.138 3.42 3.42 0 00-1.946.806 3.42 3.42 0 01-4.438 0 3.42 3.42 0 00-1.946-.806 3.42 3.42 0 01-3.138-3.138 3.42 3.42 0 00-.806-1.946 3.42 3.42 0 010-4.438 3.42 3.42 0 00.806-1.946 3.42 3.42 0 013.138-3.138z"></path>
+                        </svg>
+                        <span>Active Certifications &amp; Education</span>
+                    </h3>
+
+                    <div class="space-y-4">
+                        <!-- Cert Card 1 -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 hover:border-brand-500/50 transition-colors">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-amber-500/10 border border-amber-500/30 flex items-center justify-center font-mono font-bold text-xs text-amber-600 dark:text-amber-400 shrink-0">
+                                    AWS
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">AWS Certified Solutions Architect – Professional</h4>
+                                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">ID: SAP-C02-88419 • Valid thru 2028</p>
+                                </div>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" title="Verified Active"></span>
+                        </div>
+
+                        <!-- Cert Card 2 -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 hover:border-brand-500/50 transition-colors">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-cyber-500/10 border border-cyber-500/30 flex items-center justify-center font-mono font-bold text-xs text-cyber-600 dark:text-cyber-400 shrink-0">
+                                    CNCF
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">Certified Kubernetes Administrator (CKA) &amp; CKS</h4>
+                                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Linux Foundation • Valid thru 2027</p>
+                                </div>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" title="Verified Active"></span>
+                        </div>
+
+                        <!-- Cert Card 3 -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 hover:border-brand-500/50 transition-colors">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-emerald-500/10 border border-emerald-500/30 flex items-center justify-center font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400 shrink-0">
+                                    ISC2
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">CISSP – Certified Information Systems Security Pro</h4>
+                                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">ISC2 Member • Active Standing</p>
+                                </div>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" title="Verified Active"></span>
+                        </div>
+
+                        <!-- Cert Card 4 -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 hover:border-brand-500/50 transition-colors">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-purple-500/10 border border-purple-500/30 flex items-center justify-center font-mono font-bold text-xs text-purple-600 dark:text-purple-400 shrink-0">
+                                    CSCO
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">Cisco Certified Network Professional (CCNP Enterprise)</h4>
+                                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">ENCOR &amp; ENARSI • Valid thru 2027</p>
+                                </div>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" title="Verified Active"></span>
+                        </div>
+
+                        <!-- Cert Card 5 -->
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 flex items-center justify-between gap-4 hover:border-brand-500/50 transition-colors">
+                            <div class="flex items-center gap-3.5">
+                                <div class="w-11 h-11 rounded-xl bg-rose-500/10 border border-rose-500/30 flex items-center justify-center font-mono font-bold text-xs text-rose-600 dark:text-rose-400 shrink-0">
+                                    RHCE
+                                </div>
+                                <div>
+                                    <h4 class="font-bold text-sm text-slate-900 dark:text-white">Red Hat Certified Engineer (RHEL 9 &amp; Ansible)</h4>
+                                    <p class="text-xs font-mono text-slate-500 dark:text-slate-400">Cert #210-098-412 • Verified</p>
+                                </div>
+                            </div>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0" title="Verified Active"></span>
+                        </div>
+
+                        <!-- Education Card -->
+                        <div class="p-5 rounded-2xl bg-slate-100/80 dark:bg-slate-900/50 border border-dashed border-slate-300 dark:border-slate-700 mt-4">
+                            <div class="font-mono text-xs text-brand-600 dark:text-brand-400 font-semibold">ACADEMIC FOUNDATION</div>
+                            <h4 class="font-bold text-sm text-slate-900 dark:text-white mt-1">B.S. in Computer Science &amp; Network Engineering</h4>
+                            <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Drexel University • Magna Cum Laude</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================
+             CONTACT SECTION WITH WORKING VALIDATION
+        =========================================== -->
+        <section id="contact" class="py-20 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto border-t border-slate-200/80 dark:border-slate-800/80">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
+                
+                <!-- Left Column: Direct Endpoints & Availability -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="font-mono text-xs uppercase tracking-widest text-brand-600 dark:text-brand-400 font-semibold">
+                        // 04. Establish Connection
+                    </div>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold tracking-tight">
+                        Let's Build Resilient Infrastructure
+                    </h2>
+                    <p class="text-slate-600 dark:text-slate-400 text-base leading-relaxed">
+                        Available for Principal/Staff Systems Engineering roles, cloud architecture consulting, security posture reviews, and technical advisory engagements.
+                    </p>
+
+                    <!-- Direct Copyable Contact Cards -->
+                    <div class="space-y-3 pt-2">
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 rounded-xl bg-brand-500/10 text-brand-600 dark:text-brand-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-mono text-slate-500">SSH / Direct Email</div>
+                                    <div id="email-address" class="text-sm font-semibold text-slate-900 dark:text-white">alex.mercer@sysarch.io</div>
+                                </div>
+                            </div>
+                            <button id="copy-email-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 hover:bg-brand-500 hover:text-white text-slate-700 dark:text-slate-300 transition-colors">
+                                Copy
+                            </button>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 rounded-xl bg-cyber-500/10 text-cyber-600 dark:text-cyber-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.9a1.998 1.998 0 01-2.827 0l-4.244-4.243a8 8 0 1111.314 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-mono text-slate-500">Primary Region</div>
+                                    <div class="text-sm font-semibold text-slate-900 dark:text-white">us-east-1 // Philadelphia, PA</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400">EST (UTC-5)</span>
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-between">
+                            <div class="flex items-center gap-3">
+                                <div class="p-2.5 rounded-xl bg-purple-500/10 text-purple-600 dark:text-purple-400">
+                                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 7a2 2 0 012 2m4 0a6 6 0 01-7.743 5.743L11 17H9v2H7v2H4a1 1 0 01-1-1v-2.586a1 1 0 01.293-.707l5.964-5.964A6 6 0 1121 9z"></path>
+                                    </svg>
+                                </div>
+                                <div>
+                                    <div class="text-xs font-mono text-slate-500">PGP Fingerprint</div>
+                                    <div class="text-xs sm:text-sm font-mono font-semibold text-slate-900 dark:text-white">4F9A 82C1 E03B 771D</div>
+                                </div>
+                            </div>
+                            <span class="text-xs font-mono text-slate-400">RSA 4096</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Column: Validated Interactive Contact Form -->
+                <div class="lg:col-span-7">
+                    <form id="contact-form" novalidate class="rounded-2xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-lg space-y-5">
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <!-- Full Name Field -->
+                            <div>
+                                <label for="name" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                                    Full Name <span class="text-rose-500">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="name" 
+                                    name="name" 
+                                    placeholder="Jane Doe"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all"
+                                />
+                                <p id="error-name" class="hidden mt-1.5 text-xs font-mono text-rose-500">Please enter your name (min 2 characters).</p>
+                            </div>
+
+                            <!-- Email Field -->
+                            <div>
+                                <label for="email" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                                    Work Email <span class="text-rose-500">*</span>
+                                </label>
+                                <input 
+                                    type="email" 
+                                    id="email" 
+                                    name="email" 
+                                    placeholder="jane@company.com"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all"
+                                />
+                                <p id="error-email" class="hidden mt-1.5 text-xs font-mono text-rose-500">Please provide a valid email address.</p>
+                            </div>
+                        </div>
+
+                        <!-- Inquiry Category & Subject -->
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                            <div>
+                                <label for="inquiry-type" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                                    Engagement Scope
+                                </label>
+                                <select 
+                                    id="inquiry-type" 
+                                    name="inquiryType"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all"
+                                >
+                                    <option value="Cloud & DevOps Consulting">Cloud &amp; DevOps Architecture</option>
+                                    <option value="Full-Time Engineering Role">Principal / Staff Role Opportunity</option>
+                                    <option value="Security & Zero-Trust Audit">Network &amp; Zero-Trust Security Review</option>
+                                    <option value="Full-Stack Internal Platform">Internal Developer Portal / Tooling</option>
+                                </select>
+                            </div>
+
+                            <div>
+                                <label for="subject" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400 mb-2">
+                                    Subject Line <span class="text-rose-500">*</span>
+                                </label>
+                                <input 
+                                    type="text" 
+                                    id="subject" 
+                                    name="subject" 
+                                    placeholder="Multi-Region EKS Migration"
+                                    class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all"
+                                />
+                                <p id="error-subject" class="hidden mt-1.5 text-xs font-mono text-rose-500">Please include a brief subject (min 4 chars).</p>
+                            </div>
+                        </div>
+
+                        <!-- Message Payload -->
+                        <div>
+                            <div class="flex justify-between items-center mb-2">
+                                <label for="message" class="block text-xs font-mono uppercase tracking-wider text-slate-600 dark:text-slate-400">
+                                    Technical Brief / Message <span class="text-rose-500">*</span>
+                                </label>
+                                <span id="char-count" class="text-xs font-mono text-slate-400">0 / 1000</span>
+                            </div>
+                            <textarea 
+                                id="message" 
+                                name="message" 
+                                rows="4" 
+                                maxlength="1000"
+                                placeholder="Tell me about your current infrastructure stack, timeline, or team goals..."
+                                class="w-full px-4 py-3 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-300 dark:border-slate-800 text-slate-900 dark:text-white text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 transition-all resize-y"
+                            ></textarea>
+                            <p id="error-message" class="hidden mt-1.5 text-xs font-mono text-rose-500">Message must be at least 20 characters long.</p>
+                        </div>
+
+                        <!-- Form Status Banner (Success) -->
+                        <div id="form-success" class="hidden p-4 rounded-xl bg-emerald-500/10 border border-emerald-500/30 text-emerald-700 dark:text-emerald-300 text-sm font-mono flex items-start gap-3">
+                            <svg class="w-5 h-5 text-emerald-500 shrink-0 mt-0.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"></path>
+                            </svg>
+                            <div>
+                                <div class="font-bold">200 OK — Payload Dispatched</div>
+                                <p class="text-xs mt-0.5 opacity-90">Thank you! Your encrypted message has been queued. Expect a response within 1 business day.</p>
+                            </div>
+                        </div>
+
+                        <!-- Submit Button -->
+                        <button 
+                            id="submit-btn" 
+                            type="submit" 
+                            class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white font-semibold text-sm shadow-lg shadow-brand-500/20 transition-all flex items-center justify-center gap-2.5 disabled:opacity-60"
+                        >
+                            <span id="submit-btn-text">Transmit Payload</span>
+                            <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path>
+                            </svg>
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- ==========================================
+         FOOTER
+    =========================================== -->
+    <footer class="border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 py-10 px-4 sm:px-6 lg:px-8 relative z-10">
+        <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-2.5">
+                <span class="w-7 h-7 rounded-lg bg-slate-900 dark:bg-brand-500/15 border border-slate-700 dark:border-brand-500/40 flex items-center justify-center text-white dark:text-brand-400 font-mono text-xs font-bold">&gt;_</span>
+                <span class="text-sm text-slate-600 dark:text-slate-400">
+                    © <span id="footer-year">2026</span> Alex Mercer. Engineered with zero external bloat.
+                </span>
+            </div>
+
+            <div class="flex items-center gap-5 text-sm font-mono text-slate-500 dark:text-slate-400">
+                <a href="#hero" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">Top ↑</a>
+                <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">GitHub</a>
+                <a href="https://linkedin.com" target="_blank" rel="noopener noreferrer" class="hover:text-brand-600 dark:hover:text-brand-400 transition-colors">LinkedIn</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==========================================
+         PROJECT ARCHITECTURE & DEMO MODAL
+    =========================================== -->
+    <div id="project-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-950/75 backdrop-blur-sm">
+        <div class="relative w-full max-w-2xl rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 shadow-2xl overflow-hidden animate-fade-in">
+            <!-- Modal Header -->
+            <div class="px-6 py-4 bg-slate-100 dark:bg-slate-800/90 border-b border-slate-200 dark:border-slate-700 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <span id="modal-badge" class="px-2.5 py-0.5 rounded-md text-xs font-mono font-semibold bg-brand-500/15 text-brand-600 dark:text-brand-400"></span>
+                    <span id="modal-mode-label" class="text-xs font-mono text-slate-500 dark:text-slate-400"></span>
+                </div>
+                <button id="close-modal-btn" type="button" aria-label="Close modal" class="p-1.5 rounded-lg text-slate-500 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-700 transition-colors">
+                    <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12"></path>
+                    </svg>
+                </button>
+            </div>
+
+            <!-- Modal Body -->
+            <div class="p-6 space-y-5 max-h-[80vh] overflow-y-auto">
+                <div>
+                    <h3 id="modal-title" class="text-2xl font-extrabold text-slate-900 dark:text-white"></h3>
+                    <p id="modal-summary" class="text-sm sm:text-base text-slate-600 dark:text-slate-300 mt-2 leading-relaxed"></p>
+                </div>
+
+                <!-- Simulated Live Telemetry / Repo Snippet Box -->
+                <div class="rounded-xl bg-slate-950 border border-slate-800 p-4 font-mono text-xs text-slate-300 overflow-x-auto">
+                    <div class="text-slate-500 mb-2 select-none" id="modal-code-header">// system-blueprint.yaml</div>
+                    <pre id="modal-code" class="leading-relaxed text-emerald-400 whitespace-pre-wrap"></pre>
+                </div>
+
+                <!-- Key Architectural Highlights -->
+                <div>
+                    <h4 class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 mb-2.5">Key Engineering Outcomes</h4>
+                    <ul id="modal-highlights" class="space-y-2 text-sm text-slate-700 dark:text-slate-300 list-disc list-inside"></ul>
+                </div>
+
+                <!-- Tech Stack Pills -->
+                <div id="modal-stack" class="flex flex-wrap gap-2 pt-2"></div>
+            </div>
+
+            <!-- Modal Footer -->
+            <div class="px-6 py-4 bg-slate-50 dark:bg-slate-900/90 border-t border-slate-200 dark:border-slate-800 flex flex-wrap items-center justify-between gap-3">
+                <span class="text-xs font-mono text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                    Production Verified
+                </span>
+                <div class="flex items-center gap-3">
+                    <button id="modal-close-secondary" type="button" class="px-4 py-2 rounded-xl text-xs font-mono font-semibold bg-slate-200 dark:bg-slate-800 text-slate-800 dark:text-slate-200 hover:bg-slate-300 dark:hover:bg-slate-700 transition-colors">
+                        Close Window
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (No alert() used) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 hidden items-center gap-3 px-4 py-3 rounded-xl bg-slate-900 dark:bg-slate-800 text-white border border-slate-700 shadow-xl text-xs font-mono">
+        <span class="w-2 h-2 rounded-full bg-brand-400"></span>
+        <span id="toast-message">Copied to clipboard</span>
+    </div>
+
+    <!-- ==========================================
+         APPLICATION JAVASCRIPT
+    =========================================== -->
+    <script>
+        (function () {
+            'use strict';
+
+            /* ----------------------------------------------------
+               1. DARK / LIGHT THEME TOGGLE WITH PERSISTENCE
+            ---------------------------------------------------- */
+            const htmlEl = document.documentElement;
+            const themeToggleBtn = document.getElementById('theme-toggle');
+
+            function initTheme() {
+                try {
+                    const savedTheme = localStorage.getItem('it_portfolio_theme');
+                    if (savedTheme === 'light') {
+                        htmlEl.classList.remove('dark');
+                    } else if (savedTheme === 'dark') {
+                        htmlEl.classList.add('dark');
+                    } else if (window.matchMedia && window.matchMedia('(prefers-color-scheme: light)').matches) {
+                        htmlEl.classList.remove('dark');
+                    } else {
+                        htmlEl.classList.add('dark');
+                    }
+                } catch (e) {
+                    htmlEl.classList.add('dark');
+                }
+            }
+
+            initTheme();
+
+            themeToggleBtn.addEventListener('click', () => {
+                const isDark = htmlEl.classList.toggle('dark');
+                try {
+                    localStorage.setItem('it_portfolio_theme', isDark ? 'dark' : 'light');
+                } catch (e) {
+                    // Ignore storage restrictions in sandboxed iframes
+                }
+                showToast(isDark ? 'Switched to Dark Terminal Theme' : 'Switched to Light Daylight Theme');
+            });
+
+            /* ----------------------------------------------------
+               2. MOBILE MENU & SMOOTH NAVIGATION
+            ---------------------------------------------------- */
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const menuIconOpen = document.getElementById('menu-icon-open');
+            const menuIconClose = document.getElementById('menu-icon-close');
+
+            function toggleMobileMenu(forceClose = false) {
+                const isHidden = mobileMenu.classList.contains('hidden');
+                if (forceClose || !isHidden) {
+                    mobileMenu.classList.add('hidden');
+                    menuIconOpen.classList.remove('hidden');
+                    menuIconClose.classList.add('hidden');
+                } else {
+                    mobileMenu.classList.remove('hidden');
+                    menuIconOpen.classList.add('hidden');
+                    menuIconClose.classList.remove('hidden');
+                }
+            }
+
+            mobileMenuBtn.addEventListener('click', () => toggleMobileMenu());
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => toggleMobileMenu(true));
+            });
+
+            /* ----------------------------------------------------
+               3. HERO TYPEWRITER EFFECT
+            ---------------------------------------------------- */
+            const typewriterEl = document.getElementById('typewriter-text');
+            const roles = [
+                'Multi-Region Kubernetes & GitOps',
+                'Zero-Trust Network Security (eBPF)',
+                'Terraform Infrastructure-as-Code',
+                'High-Availability Linux Internals',
+                'Full-Stack Internal Dev Portals'
+            ];
+            let roleIdx = 0;
+            let charIdx = 0;
+            let isDeleting = false;
+
+            function runTypewriter() {
+                const currentRole = roles[roleIdx];
+                if (isDeleting) {
+                    charIdx--;
+                    typewriterEl.textContent = currentRole.substring(0, charIdx);
+                } else {
+                    charIdx++;
+                    typewriterEl.textContent = currentRole.substring(0, charIdx);
+                }
+
+                let delay = isDeleting ? 35 : 70;
+
+                if (!isDeleting && charIdx === currentRole.length) {
+                    delay = 2100;
+                    isDeleting = true;
+                } else if (isDeleting && charIdx === 0) {
+                    isDeleting = false;
+                    roleIdx = (roleIdx + 1) % roles.length;
+                    delay = 400;
+                }
+
+                setTimeout(runTypewriter, delay);
+            }
+
+            /* ----------------------------------------------------
+               4. INTERACTIVE HERO TERMINAL EMULATOR
+            ---------------------------------------------------- */
+            const terminalOutput = document.getElementById('terminal-output');
+            const terminalForm = document.getElementById('terminal-form');
+            const terminalInput = document.getElementById('terminal-input');
+            const terminalBody = document.getElementById('terminal-body');
+            const clearTerminalBtn = document.getElementById('clear-terminal-btn');
+
+            const commandResponses = {
+                help: () => `
+<div class="text-slate-300 space-y-1">
+  <div class="text-brand-400 font-semibold">Available System Commands:</div>
+  <div><span class="text-cyber-400 inline-block w-24">whoami</span> — Display engineer profile &amp; clearance</div>
+  <div><span class="text-cyber-400 inline-block w-24">skills</span> — List categorized technical competencies</div>
+  <div><span class="text-cyber-400 inline-block w-24">projects</span> — Inspect top production deployments</div>
+  <div><span class="text-cyber-400 inline-block w-24">status</span> — Live cluster &amp; service health telemetry</div>
+  <div><span class="text-cyber-400 inline-block w-24">certs</span> — Verify industry certifications</div>
+  <div><span class="text-cyber-400 inline-block w-24">contact</span> — Jump to encrypted contact form</div>
+  <div><span class="text-cyber-400 inline-block w-24">clear</span> — Clear terminal buffer</div>
+</div>`,
+                whoami: () => `
+<div class="text-slate-300">
+  <div><span class="text-slate-500">User:</span> Alex Mercer (Principal Cloud &amp; Systems Architect)</div>
+  <div><span class="text-slate-500">Location:</span> Philadelphia, PA // us-east-1</div>
+  <div><span class="text-slate-500">Focus:</span> Distributed Systems, Hybrid Cloud, Zero-Trust Networking, Go/Python Tooling</div>
+</div>`,
+                skills: () => `
+<div class="text-slate-300 space-y-1">
+  <div><span class="text-brand-400">[Cloud/DevOps]</span> AWS, Azure, EKS/Kubernetes, Terraform, ArgoCD, Prometheus</div>
+  <div><span class="text-cyber-400">[Net/Security]</span> BGP/OSPF, WireGuard, Cilium eBPF, Palo Alto, Vault, CISSP</div>
+  <div><span class="text-purple-400">[Full-Stack]</span>   Golang, Python, TypeScript, React, PostgreSQL, gRPC</div>
+  <div><span class="text-amber-400">[Systems]</span>      RHEL 9, Kernel Tuning, Proxmox/KVM, Ceph Storage, Ansible</div>
+</div>`,
+                status: () => `
+<div class="text-slate-300 space-y-1">
+  <div class="text-emerald-400">● eks-prod-us-east-1    [ONLINE]  164 nodes  CPU: 41%  MEM: 58%</div>
+  <div class="text-emerald-400">● eks-prod-eu-west-1    [ONLINE]  118 nodes  CPU: 36%  MEM: 52%</div>
+  <div class="text-emerald-400">● wireguard-zt-mesh     [SECURE]  mTLS Strict | 0 packet drops</div>
+  <div class="text-amber-300">● availability          Open for Principal roles &amp; architecture advisory</div>
+</div>`,
+                projects: () => `
+<div class="text-slate-300 space-y-1">
+  <div>1. <span class="text-brand-400 font-semibold">AegisMesh</span> — Zero-Trust eBPF Kubernetes Network Guard</div>
+  <div>2. <span class="text-brand-400 font-semibold">TerraPulse</span> — Multi-Cloud Drift Detection &amp; FinOps Engine</div>
+  <div>3. <span class="text-brand-400 font-semibold">KubeForge IDP</span> — Full-Stack Self-Service Developer Portal</div>
+  <div class="text-slate-400 text-xs pt-1">-&gt; Scrolling to #projects showcase...</div>
+</div>`,
+                certs: () => `
+<div class="text-slate-300">
+  ✓ AWS Solutions Architect Professional &nbsp;|&nbsp; ✓ CKA &amp; CKS &nbsp;|&nbsp; ✓ CISSP &nbsp;|&nbsp; ✓ CCNP &nbsp;|&nbsp; ✓ RHCE
+</div>`,
+                contact: () => `
+<div class="text-emerald-400">Opening secure channel at #contact... Email: alex.mercer@sysarch.io</div>`
+            };
+
+            function appendTerminalLine(htmlContent) {
+                const wrapper = document.createElement('div');
+                wrapper.innerHTML = htmlContent;
+                terminalOutput.appendChild(wrapper);
+                terminalBody.scrollTop = terminalBody.scrollHeight;
+            }
+
+            function executeCommand(rawCmd) {
+                const cmd = rawCmd.trim().toLowerCase();
+                const escapedCmd = rawCmd.replace(/[<>&"']/g, c => ({ '<': '&lt;', '>': '&gt;', '&': '&amp;', '"': '&quot;', "'": '&#39;' }[c]));
+
+                appendTerminalLine(`<div><span class="text-brand-400 font-semibold">guest@mercer:~$</span> <span class="text-white">${escapedCmd}</span></div>`);
+
+                if (!cmd) return;
+
+                if (cmd === 'clear') {
+                    terminalOutput.innerHTML = '';
+                    return;
+                }
+
+                if (commandResponses[cmd]) {
+                    appendTerminalLine(commandResponses[cmd]());
+                    if (cmd === 'projects') {
+                        setTimeout(() => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' }), 500);
+                    } else if (cmd === 'contact') {
+                        setTimeout(() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' }), 500);
+                    }
+                } else if (cmd.startsWith('sudo')) {
+                    appendTerminalLine(`<div class="text-rose-400">Permission denied: Zero-Trust policy enforced. Nice try! Try <span class="text-brand-400">'help'</span>.</div>`);
+                } else {
+                    appendTerminalLine(`<div class="text-rose-400">zsh: command not found: ${escapedCmd}. Type <span class="text-brand-400">'help'</span> for available commands.</div>`);
+                }
+            }
+
+            terminalForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const val = terminalInput.value;
+                terminalInput.value = '';
+                executeCommand(val);
+            });
+
+            clearTerminalBtn.addEventListener('click', () => {
+                terminalOutput.innerHTML = '';
+                terminalInput.focus();
+            });
+
+            document.querySelectorAll('.term-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    const cmd = chip.getAttribute('data-cmd');
+                    executeCommand(cmd);
+                });
+            });
+
+            function bootTerminal() {
+                const bootLines = [
+                    `<div class="text-slate-500">[0.000012] Initializing MercerOS Kernel v6.8.9-hardened (x86_64)...</div>`,
+                    `<div class="text-slate-500">[0.004180] Mounting eBPF telemetry &amp; mTLS mesh... <span class="text-emerald-400">OK</span></div>`,
+                    `<div class="text-slate-200 pt-1">Welcome to <span class="text-brand-400 font-semibold">Alex Mercer's Interactive Systems Shell</span>. Type <span class="text-cyber-400">'help'</span> or click a shortcut chip above.</div>`
+                ];
+                bootLines.forEach((line, i) => {
+                    setTimeout(() => appendTerminalLine(line), i * 260);
+                });
+            }
+
+            /* ----------------------------------------------------
+               5. FILTERABLE PROJECTS DATA & MODAL LOGIC
+            ---------------------------------------------------- */
+            const projectsData = [
+                {
+                    id: 'aegis-mesh',
+                    title: 'AegisMesh eBPF Guard',
+                    category: 'Networking & Security',
+                    metrics: '0-Day Lateral Block • <0.3ms Overhead',
+                    summary: 'Kernel-level Kubernetes network security operator utilizing Cilium eBPF and WireGuard encryption to enforce identity-aware L7 zero-trust policies across multi-cluster workloads.',
+                    stack: ['Cilium eBPF', 'Golang', 'Kubernetes', 'WireGuard', 'Prometheus'],
+                    demoSnippet: `apiVersion: cilium.io/v2
+kind: CiliumNetworkPolicy
+metadata:
+  name: zero-trust-payment-enclave
+spec:
+  endpointSelector:
+    matchLabels:
+      app: ledger-core
+      tier: pci-dss
+  ingress:
+  - fromEndpoints:
+    - matchLabels:
+        app: checkout-gateway
+    authentication:
+      mode: "required" # SPIFFE mTLS enforced`,
+                    highlights: [
+                        'Eliminated static IP firewall rules across 420+ dynamic pod replicas.',
+                        'Automated SPIFFE/SPIRE short-lived X.509 workload identity rotation every 15 minutes.',
+                        'Real-time Hubble flow logs streamed to SIEM for anomaly detection.'
+                    ]
+                },
+                {
+                    id: 'terrapulse',
+                    title: 'TerraPulse FinOps & Drift Engine',
+                    category: 'Cloud & DevOps',
+                    metrics: '38% Cloud Savings • 140+ AWS Accounts',
+                    summary: 'Automated Infrastructure-as-Code governance pipeline that detects real-time cloud state drift, enforces OPA Rego compliance guardrails, and schedules Karpenter node rightsizing.',
+                    stack: ['Terraform', 'AWS EKS', 'OPA Rego', 'Python', 'GitHub Actions'],
+                    demoSnippet: `$ terrapulse scan --org vanguardia-prod --remediate
+[SCANNING] 142 AWS Accounts | 1,890 Terraform States...
+[PASS] IAM Least-Privilege Policy Gate (OPA v0.64)
+[DRIFT] aws_eks_node_group.analytics (us-east-1) -> Auto-PR #482 opened
+[FINOPS] Reclaimed 48 idle gp3 volumes & rightsized 19 c6i.4xlarge nodes (-$14,200/mo)`,
+                    highlights: [
+                        'Prevented 100% of unencrypted S3/RDS deployments prior to merge via PR policy gates.',
+                        'Cut monthly EC2 & EKS compute spend by $34K+ using predictive spot-instance orchestration.',
+                        'Slack ChatOps integration allowing one-click approved state reconciliation.'
+                    ]
+                },
+                {
+                    id: 'kubeforge-idp',
+                    title: 'KubeForge Internal Dev Portal',
+                    category: 'Full-Stack',
+                    metrics: '85+ Engineers • 18-Min Provisioning',
+                    summary: 'Self-service Full-Stack Internal Developer Platform enabling application teams to provision golden-path microservices, PostgreSQL clusters, and ArgoCD GitOps pipelines on demand.',
+                    stack: ['TypeScript', 'React', 'Go (Fiber)', 'PostgreSQL', 'ArgoCD'],
+                    demoSnippet: `// POST /api/v1/catalog/provision
+{
+  "serviceName": "fraud-scorer-v2",
+  "runtime": "go-1.23-distroless",
+  "database": " aurora-postgres-ha",
+  "sloTarget": "99.95%",
+  "status": "PROVISIONED_GITOPS_SYNCED",
+  "argoUrl": "https://argocd.internal/applications/fraud-scorer-v2"
+}`,
+                    highlights: [
+                        'Reduced new microservice onboarding time from 2 weeks of Jira tickets to under 5 minutes.',
+                        'Integrated live DORA metrics, PagerDuty on-call ownership, and OpenTelemetry trace links.',
+                        'Role-Based Access Control (RBAC) federated via Okta OIDC.'
+                    ]
+                },
+                {
+                    id: 'hyperion-san',
+                    title: 'Hyperion Bare-Metal HA Fabric',
+                    category: 'Systems Architecture',
+                    metrics: '1.8 PB NVMe Ceph • 99.999% Storage SLA',
+                    summary: 'High-availability hyperconverged virtualization and distributed NVMe-oF Ceph storage cluster engineered on RHEL/Proxmox bare-metal nodes with automated Ansible disaster recovery.',
+                    stack: ['Proxmox / KVM', 'Ceph NVMe', 'RHEL 9', 'Ansible', 'ZFS'],
+                    demoSnippet: `$ ceph -s --cluster hyperion-dc1
+  cluster:
+    id:     9b41d8e2-7c10-4f88-a921-0045ef912a11
+    health: HEALTH_OK
+  services:
+    mon: 5 daemons (quorum dc1-n1,dc1-n2,dc1-n3,dc2-n1,dc2-n2)
+    osd: 96 osds: 96 up, 96 in (NVMe Gen4 All-Flash)
+  io:
+    client: 8.4 GiB/s rd, 4.1 GiB/s wr, 412k iops`,
+                    highlights: [
+                        'Sustained 400K+ random IOPS over redundant 100GbE RoCEv2 leaf-spine switching.',
+                        'Zero-downtime rolling kernel live-patching across 48 physical hypervisors.',
+                        'Automated cross-datacenter ZFS snapshot replication with 5-minute RPO.'
+                    ]
+                },
+                {
+                    id: 'netpulse-bgp',
+                    title: 'NetPulse Anycast & BGP Automator',
+                    category: 'Networking & Security',
+                    metrics: '6 Global PoPs • <18ms DDoS Scrubbing',
+                    summary: 'Event-driven network automation daemon managing FRRouting BGP anycast announcements, synthetic latency probing, and automated Cloudflare Magic Transit DDoS failover.',
+                    stack: ['BGP / FRRouting', 'Python', 'NetBox', 'gNMI', 'Grafana'],
+                    demoSnippet: `router bgp 65104
+ bgp router-id 10.254.0.11
+ neighbor 198.51.100.1 remote-as 13335
+ neighbor 198.51.100.1 description CLOUDFLARE-ANYCAST-SCRUB
+ !
+ address-family ipv4 unicast
+  network 203.0.113.0/24 route-map ANYCAST-HEALTH-CHECK
+ exit-address-family`,
+                    highlights: [
+                        'Source-of-truth driven configuration generation straight from NetBox GraphQL webhooks.',
+                        'Automated route withdrawal within 2 seconds of upstream packet-loss degradation.',
+                        'Streaming gNMI switch telemetry into VictoriaMetrics and Grafana.'
+                    ]
+                },
+                {
+                    id: 'sentinel-otel',
+                    title: 'Sentinel Unified Observability Stack',
+                    category: 'Full-Stack',
+                    metrics: '2.4M Metrics/sec • 65% Log Compression',
+                    summary: 'High-cardinality observability pipeline & custom incident correlation web UI aggregating OpenTelemetry traces, Prometheus metrics, and ClickHouse structured logs.',
+                    stack: ['OpenTelemetry', 'ClickHouse', 'Next.js', 'Rust / Vector', 'Grafana'],
+                    demoSnippet: `SELECT service_name, count() AS error_spikes, quantile(0.99)(duration_ms) AS p99_ms
+FROM otel_traces_prod
+WHERE timestamp >= now() - INTERVAL 15 MINUTE AND status_code = 'ERROR'
+GROUP BY service_name
+ORDER BY error_spikes DESC LIMIT 5;`,
+                    highlights: [
+                        'Replaced legacy SaaS APM tooling, saving $190K annually while retaining 90-day hot traces.',
+                        'Built Vector log transformation pipelines redacting PII/PHI at the edge.',
+                        'Automated root-cause correlation linking deployment commits directly to latency spikes.'
+                    ]
+                }
+            ];
+
+            const projectsGrid = document.getElementById('projects-grid');
+            const filterBtns = document.querySelectorAll('.filter-btn');
+
+            const categoryColors = {
+                'Cloud & DevOps': 'bg-brand-500/10 text-brand-600 dark:text-brand-400 border-brand-500/20',
+                'Networking & Security': 'bg-cyber-500/10 text-cyber-600 dark:text-cyber-400 border-cyber-500/20',
+                'Full-Stack': 'bg-purple-500/10 text-purple-600 dark:text-purple-400 border-purple-500/20',
+                'Systems Architecture': 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20'
+            };
+
+            function renderProjects(filter = 'all') {
+                projectsGrid.innerHTML = '';
+                const filtered = filter === 'all' 
+                    ? projectsData 
+                    : projectsData.filter(p => p.category === filter);
+
+                filtered.forEach(project => {
+                    const badgeStyle = categoryColors[project.category] || categoryColors['Cloud & DevOps'];
+                    const card = document.createElement('article');
+                    card.className = 'rounded-2xl bg-white dark:bg-slate-900/85 border border-slate-200 dark:border-slate-800 hover:border-brand-500/60 dark:hover:border-brand-500/60 p-6 flex flex-col justify-between shadow-sm hover:shadow-xl transition-all duration-300 group';
+
+                    const stackHtml = project.stack.map(tech => 
+                        `<span class="px-2.5 py-1 rounded-md text-[11px] font-mono bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300">${tech}</span>`
+                    ).join('');
+
+                    card.innerHTML = `
+                        <div>
+                            <div class="flex items-center justify-between gap-2 mb-4">
+                                <span class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold border ${badgeStyle}">
+                                    ${project.category}
+                                </span>
+                                <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400">
+                                    ${project.metrics.split('•')[0]}
+                                </span>
+                            </div>
+
+                            <h3 class="text-xl font-bold text-slate-900 dark:text-white group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
+                                ${project.title}
+                            </h3>
+
+                            <p class="text-sm text-slate-600 dark:text-slate-400 mt-2.5 leading-relaxed">
+                                ${project.summary}
+                            </p>
+
+                            <div class="mt-4 p-2.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200/70 dark:border-slate-800/80 font-mono text-[11px] text-slate-600 dark:text-slate-400">
+                                <span class="text-brand-600 dark:text-brand-400 font-semibold">KPI:</span> ${project.metrics}
+                            </div>
+                        </div>
+
+                        <div class="mt-6 pt-4 border-t border-slate-100 dark:border-slate-800/80 space-y-4">
+                            <div class="flex flex-wrap gap-1.5">
+                                ${stackHtml}
+                            </div>
+
+                            <div class="grid grid-cols-2 gap-2.5 pt-1">
+                                <button type="button" data-project-id="${project.id}" data-mode="demo" class="project-action-btn px-3.5 py-2.5 rounded-xl bg-brand-600 hover:bg-brand-500 text-white text-xs font-mono font-semibold flex items-center justify-center gap-1.5 transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 12a3 3 0 11-6 0 3 3 0 016 0z"></path>
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z"></path>
+                                    </svg>
+                                    <span>Live Demo</span>
+                                </button>
+                                <button type="button" data-project-id="${project.id}" data-mode="repo" class="project-action-btn px-3.5 py-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-mono font-semibold flex items-center justify-center gap-1.5 border border-slate-200 dark:border-slate-700 transition-colors">
+                                    <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+                                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"></path>
+                                    </svg>
+                                    <span>Source Repo</span>
+                                </button>
+                            </div>
+                        </div>
+                    `;
+                    projectsGrid.appendChild(card);
+                });
+
+                // Attach modal triggers to newly rendered buttons
+                document.querySelectorAll('.project-action-btn').forEach(btn => {
+                    btn.addEventListener('click', () => {
+                        const projId = btn.getAttribute('data-project-id');
+                        const mode = btn.getAttribute('data-mode');
+                        openProjectModal(projId, mode);
+                    });
+                });
+            }
+
+            filterBtns.forEach(btn => {
+                btn.addEventListener('click', () => {
+                    const selected = btn.getAttribute('data-filter');
+                    filterBtns.forEach(b => {
+                        b.classList.remove('bg-brand-600', 'text-white', 'font-semibold');
+                        b.classList.add('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    });
+                    btn.classList.remove('bg-white', 'dark:bg-slate-900', 'text-slate-600', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-800');
+                    btn.classList.add('bg-brand-600', 'text-white', 'font-semibold');
+                    renderProjects(selected);
+                });
+            });
+
+            /* Modal Controller */
+            const projectModal = document.getElementById('project-modal');
+            const closeModalBtn = document.getElementById('close-modal-btn');
+            const closeModalSecondary = document.getElementById('modal-close-secondary');
+
+            function openProjectModal(projectId, mode) {
+                const project = projectsData.find(p => p.id === projectId);
+                if (!project) return;
+
+                document.getElementById('modal-badge').textContent = project.category;
+                document.getElementById('modal-mode-label').textContent = mode === 'demo' 
+                    ? '// Interactive Telemetry & Architecture Blueprint' 
+                    : `// git@github.com:alexmercer/${project.id}.git`;
+                document.getElementById('modal-title').textContent = project.title;
+                document.getElementById('modal-summary').textContent = project.summary;
+                document.getElementById('modal-code-header').textContent = mode === 'demo'
+                    ? '// Live Runtime Output / Configuration'
+                    : `// Repository Structure & Core Manifest (${project.id})`;
+                document.getElementById('modal-code').textContent = project.demoSnippet;
+
+                const highlightsEl = document.getElementById('modal-highlights');
+                highlightsEl.innerHTML = project.highlights.map(h => `<li>${h}</li>`).join('');
+
+                const stackEl = document.getElementById('modal-stack');
+                stackEl.innerHTML = project.stack.map(s => 
+                    `<span class="px-3 py-1 rounded-lg text-xs font-mono bg-slate-100 dark:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-200 dark:border-slate-700">${s}</span>`
+                ).join('');
+
+                projectModal.classList.remove('hidden');
+                projectModal.classList.add('flex');
+            }
+
+            function closeProjectModal() {
+                projectModal.classList.add('hidden');
+                projectModal.classList.remove('flex');
+            }
+
+            closeModalBtn.addEventListener('click', closeProjectModal);
+            closeModalSecondary.addEventListener('click', closeProjectModal);
+            projectModal.addEventListener('click', (e) => {
+                if (e.target === projectModal) closeProjectModal();
+            });
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape' && !projectModal.classList.contains('hidden')) {
+                    closeProjectModal();
+                }
+            });
+
+            /* ----------------------------------------------------
+               6. CLIPBOARD COPY & CUSTOM TOAST NOTIFICATION
+            ---------------------------------------------------- */
+            const copyEmailBtn = document.getElementById('copy-email-btn');
+            const toastEl = document.getElementById('toast');
+            const toastMessage = document.getElementById('toast-message');
+            let toastTimer = null;
+
+            function showToast(msg) {
+                toastMessage.textContent = msg;
+                toastEl.classList.remove('hidden');
+                toastEl.classList.add('flex');
+                if (toastTimer) clearTimeout(toastTimer);
+                toastTimer = setTimeout(() => {
+                    toastEl.classList.add('hidden');
+                    toastEl.classList.remove('flex');
+                }, 2800);
+            }
+
+            copyEmailBtn.addEventListener('click', () => {
+                const emailText = document.getElementById('email-address').textContent.trim();
+                const tempInput = document.createElement('textarea');
+                tempInput.value = emailText;
+                tempInput.style.position = 'fixed';
+                tempInput.style.opacity = '0';
+                document.body.appendChild(tempInput);
+                tempInput.select();
+                try {
+                    document.execCommand('copy');
+                    showToast(`Copied ${emailText} to clipboard`);
+                } catch (err) {
+                    showToast('Email: ' + emailText);
+                }
+                document.body.removeChild(tempInput);
+            });
+
+            /* ----------------------------------------------------
+               7. CONTACT FORM REAL-TIME VALIDATION
+            ---------------------------------------------------- */
+            const contactForm = document.getElementById('contact-form');
+            const nameInput = document.getElementById('name');
+            const emailInput = document.getElementById('email');
+            const subjectInput = document.getElementById('subject');
+            const messageInput = document.getElementById('message');
+            const charCountEl = document.getElementById('char-count');
+            const formSuccess = document.getElementById('form-success');
+            const submitBtn = document.getElementById('submit-btn');
+            const submitBtnText = document.getElementById('submit-btn-text');
+
+            messageInput.addEventListener('input', () => {
+                charCountEl.textContent = `${messageInput.value.length} / 1000`;
+            });
+
+            function setFieldError(inputEl, errorId, hasError) {
+                const errorEl = document.getElementById(errorId);
+                if (hasError) {
+                    errorEl.classList.remove('hidden');
+                    inputEl.classList.add('border-rose-500', 'dark:border-rose-500');
+                } else {
+                    errorEl.classList.add('hidden');
+                    inputEl.classList.remove('border-rose-500', 'dark:border-rose-500');
+                }
+            }
+
+            function validateEmail(email) {
+                return /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.trim());
+            }
+
+            function validateForm() {
+                let valid = true;
+
+                const nameBad = nameInput.value.trim().length < 2;
+                setFieldError(nameInput, 'error-name', nameBad);
+                if (nameBad) valid = false;
+
+                const emailBad = !validateEmail(emailInput.value);
+                setFieldError(emailInput, 'error-email', emailBad);
+                if (emailBad) valid = false;
+
+                const subjectBad = subjectInput.value.trim().length < 4;
+                setFieldError(subjectInput, 'error-subject', subjectBad);
+                if (subjectBad) valid = false;
+
+                const messageBad = messageInput.value.trim().length < 20;
+                setFieldError(messageInput, 'error-message', messageBad);
+                if (messageBad) valid = false;
+
+                return valid;
+            }
+
+            [nameInput, emailInput, subjectInput, messageInput].forEach(el => {
+                el.addEventListener('input', () => {
+                    formSuccess.classList.add('hidden');
+                    if (el === nameInput && el.value.trim().length >= 2) setFieldError(el, 'error-name', false);
+                    if (el === emailInput && validateEmail(el.value)) setFieldError(el, 'error-email', false);
+                    if (el === subjectInput && el.value.trim().length >= 4) setFieldError(el, 'error-subject', false);
+                    if (el === messageInput && el.value.trim().length >= 20) setFieldError(el, 'error-message', false);
+                });
+            });
+
+            contactForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                formSuccess.classList.add('hidden');
+
+                if (!validateForm()) {
+                    showToast('Validation failed — check highlighted fields');
+                    return;
+                }
+
+                submitBtn.disabled = true;
+                submitBtnText.textContent = 'Encrypting & Transmitting...';
+
+                setTimeout(() => {
+                    submitBtn.disabled = false;
+                    submitBtnText.textContent = 'Transmit Payload';
+                    contactForm.reset();
+                    charCountEl.textContent = '0 / 1000';
+                    formSuccess.classList.remove('hidden');
+                    showToast('Message transmitted successfully!');
+                }, 900);
+            });
+
+            /* ----------------------------------------------------
+               8. INITIALIZE ON WINDOW LOAD
+            ---------------------------------------------------- */
+            window.addEventListener('DOMContentLoaded', () => {
+                document.getElementById('footer-year').textContent = new Date().getFullYear();
+                runTypewriter();
+                bootTerminal();
+                renderProjects('all');
+            });
+
+        })();
+    </script>
+</body>
+</html>
